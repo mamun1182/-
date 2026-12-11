@@ -1,0 +1,13 @@
+{
+  "name": "bd-law-books",
+  "version": "1.0.0",
+  "description": "Complete Bangladesh Law Books Offline App",
+  "scripts": {
+    "build": "echo 'Static files ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  }
+}
