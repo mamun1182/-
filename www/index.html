@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>বাংলাদেশ আইন কোষ</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1a365d;
+      --accent: #c59b27;
+      --border: #e2e8f0;
+      --font-size: 16px;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #254e88;
+      --accent: #eab308;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Bengali", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 50px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #ffffff;
+      padding: calc(14px + env(safe-area-inset-top)) 14px 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .controls {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1e293b;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    body.dark .tab-btn.active {
+      color: var(--accent);
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px 4px;
+      scrollbar-width: none;
+    }
+
+    .cat-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .book-tools {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tool-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tool-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 11px;
+      cursor: pointer;
+    }
+
+    .book-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.16);
+      color: #9a740e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    body.dark .badge {
+      color: var(--accent);
+    }
+
+    .book-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .book-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .sec-chapter {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    .sec-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-size: calc(var(--font-size) + 1px);
+      font-weight: 700;
+    }
+
+    .sec-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .small-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .small-btn.bookmarked {
+      background: rgba(234, 179, 8, 0.2);
+      border-color: var(--accent);
+      color: #b45309;
+    }
+
+    body.dark .small-btn.bookmarked {
+      color: var(--accent);
+    }
+
+    .sec-body {
+      font-size: var(--font-size);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .load-more-btn, .deep-search-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--muted);
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 18px;
+      padding: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 14px;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="header-title-wrap">
+        <button id="backBtn" class="icon-btn" style="display: none;">←</button>
+        <h1 id="headerTitle">⚖️ বাংলাদেশ আইন কোষ</h1>
+      </div>
+      <div class="controls">
+        <button id="fontMinus" class="icon-btn">A-</button>
+        <button id="fontPlus" class="icon-btn">A+</button>
+        <button id="themeBtn" class="icon-btn">🌙</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="বই, ধারা বা শব্দ লিখুন (যেমন: 302, জেরা, মাদক)..." />
+    </div>
+  </header>
+
+  <div id="homeTabs" class="tabs">
+    <button class="tab-btn active" data-tab="books">📚 পূর্ণাঙ্গ বই</button>
+    <button class="tab-btn" data-tab="bookmarks">★ বুকমার্ক (<span id="bmCount">0</span>)</button>
+  </div>
+
+  <div id="catBar" class="cat-bar"></div>
+  <main id="appContainer" class="container"></main>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const appContainer = document.getElementById("appContainer");
+    const searchInput = document.getElementById("searchInput");
+    const backBtn = document.getElementById("backBtn");
+    const headerTitle = document.getElementById("headerTitle");
+    const homeTabs = document.getElementById("homeTabs");
+    const catBar = document.getElementById("catBar");
+    const bmCountEl = document.getElementById("bmCount");
+    const toastEl = document.getElementById("toast");
+
+    let booksIndex = [];
+    const bookCache = {};
+    let currentTab = "books";
+    let currentCategory = "সব";
+    let currentBookId = null;
+    let onlySchedules = false;
+    let visibleLimit = 40;
+    let fontSize = Number(localStorage.getItem("law_font_size")) || 16;
+    let bookmarks = JSON.parse(localStorage.getItem("law_bookmarks") || "[]");
+
+    document.documentElement.style.setProperty("--font-size", fontSize + "px");
+    if (localStorage.getItem("law_dark_mode") === "1") {
+      document.body.classList.add("dark");
+      document.getElementById("themeBtn").textContent = "☀️";
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    function updateBookmarkCount() {
+      bmCountEl.textContent = bookmarks.length;
+    }
+
+    function isBookmarked(bookId, sec) {
+      return bookmarks.some(b => b.bookId === bookId && b.sec === sec);
+    }
+
+    function toggleBookmark(bookId, bookTitle, secObj) {
+      const idx = bookmarks.findIndex(b => b.bookId === bookId && b.sec === secObj.sec);
+      if (idx > -1) {
+        bookmarks.splice(idx, 1);
+        showToast("বুকমার্ক থেকে সরানো হয়েছে");
+      } else {
+        bookmarks.push({
+          bookId,
+          bookTitle,
+          sec: secObj.sec,
+          title: secObj.title,
+          chapter: secObj.chapter || "",
+          text: secObj.text
+        });
+        showToast("বুকমার্ক সেভ করা হয়েছে");
+      }
+      localStorage.setItem("law_bookmarks", JSON.stringify(bookmarks));
+      updateBookmarkCount();
+      render();
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("কপি করা হয়েছে!"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("কপি করা হয়েছে!");
+      }
+    }
+
+    async function loadBook(bookId) {
+      if (bookCache[bookId]) return bookCache[bookId];
+      const meta = booksIndex.find(b => b.id === bookId);
+      if (!meta) return null;
+      const res = await fetch(meta.file);
+      const data = await res.json();
+      bookCache[bookId] = data;
+      return data;
+    }
+
+    function createSectionElement(bookId, bookTitle, secObj, showBookName = false) {
+      const card = document.createElement("div");
+      card.className = "section-card";
+
+      if (secObj.chapter) {
+        const chap = document.createElement("div");
+        chap.className = "sec-chapter";
+        chap.textContent = secObj.chapter;
+        card.appendChild(chap);
+      }
+
+      const header = document.createElement("div");
+      header.className = "sec-header";
+
+      const left = document.createElement("div");
+      const numSpan = document.createElement("span");
+      numSpan.className = "sec-num";
+      numSpan.textContent = showBookName ? `${bookTitle} • ${secObj.sec}` : `ধারা / অংশ: ${secObj.sec}`;
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "sec-title";
+      titleDiv.textContent = secObj.title;
+
+      left.appendChild(numSpan);
+      left.appendChild(titleDiv);
+
+      const actions = document.createElement("div");
+      actions.className = "sec-actions";
+
+      const bmBtn = document.createElement("button");
+      const marked = isBookmarked(bookId, secObj.sec);
+      bmBtn.className = "small-btn" + (marked ? " bookmarked" : "");
+      bmBtn.textContent = marked ? "★" : "☆";
+      bmBtn.onclick = () => toggleBookmark(bookId, bookTitle, secObj);
+
+      const cpBtn = document.createElement("button");
+      cpBtn.className = "small-btn";
+      cpBtn.textContent = "কপি";
+      cpBtn.onclick = () => copyText(`${bookTitle} - ${secObj.sec}: ${secObj.title}\n\n${secObj.text}`);
+
+      actions.appendChild(bmBtn);
+      actions.appendChild(cpBtn);
+
+      header.appendChild(left);
+      header.appendChild(actions);
+
+      const body = document.createElement("div");
+      body.className = "sec-body";
+      body.textContent = secObj.text;
+
+      card.appendChild(header);
+      card.appendChild(body);
+      return card;
+    }
+
+    function createBookCard(book) {
+      const card = document.createElement("div");
+      card.className = "book-card";
+      card.onclick = () => {
+        searchInput.value = "";
+        onlySchedules = false;
+        visibleLimit = 40;
+        window.location.hash = "book-" + book.id;
+      };
+
+      const meta = document.createElement("div");
+      meta.className = "book-meta";
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = `${book.category} • ${book.year} • ${book.lang}`;
+      const count = document.createElement("span");
+      count.className = "book-count";
+      count.textContent = `${book.count}টি ধারা/অংশ`;
+      meta.appendChild(badge);
+      meta.appendChild(count);
+
+      const title = document.createElement("div");
+      title.className = "book-title";
+      title.textContent = book.title;
+
+      card.appendChild(meta);
+      card.appendChild(title);
+      return card;
+    }
+
+    function renderCategories() {
+      const cats = ["সব", ...new Set(booksIndex.map(b => b.category))];
+      catBar.innerHTML = "";
+      cats.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "cat-pill" + (currentCategory === c ? " active" : "");
+        btn.textContent = c;
+        btn.onclick = () => {
+          currentCategory = c;
+          render();
+        };
+        catBar.appendChild(btn);
+      });
+    }
+
+    async function runDeepSearch(q) {
+      appContainer.innerHTML = `<div class="empty-state">সব বইয়ের ভেতর খোঁজা হচ্ছে...</div>`;
+      const results = [];
+      for (const meta of booksIndex) {
+        const book = await loadBook(meta.id);
+        if (!book) continue;
+        for (const s of book.sections) {
+          if (
+            s.sec.toLowerCase().includes(q) ||
+            s.title.toLowerCase().includes(q) ||
+            s.text.toLowerCase().includes(q)
+          ) {
+            results.push({ bookId: book.id, bookTitle: book.title, secObj: s });
+            if (results.length >= 60) break;
+          }
+        }
+        if (results.length >= 60) break;
+      }
+
+      appContainer.innerHTML = "";
+      if (results.length === 0) {
+        appContainer.innerHTML = `<div class="empty-state">"${q}" দিয়ে কোনো ধারা পাওয়া যায়নি।</div>`;
+        return;
+      }
+      results.forEach(r => {
+        appContainer.appendChild(createSectionElement(r.bookId, r.bookTitle, r.secObj, true));
+      });
+    }
+
+    async function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      updateBookmarkCount();
+
+      if (currentBookId) {
+        backBtn.style.display = "inline-block";
+        homeTabs.style.display = "none";
+        catBar.style.display = "none";
+
+        const meta = booksIndex.find(b => b.id === currentBookId);
+        headerTitle.textContent = meta ? meta.title : "লোড হচ্ছে...";
+        searchInput.placeholder = "ধারা নম্বর বা শব্দ দিয়ে খুঁজুন...";
+
+        if (!bookCache[currentBookId]) {
+          appContainer.innerHTML = `<div class="empty-state">বই লোড হচ্ছে...</div>`;
+        }
+        const book = await loadBook(currentBookId);
+        if (!book) {
+          window.location.hash = "";
+          return;
+        }
+
+        appContainer.innerHTML = "";
+
+        const hasSchedules = book.sections.some(s => (s.chapter || "").includes("তফসিল") || (s.sec || "").includes("Schedule"));
+        if (hasSchedules) {
+          const tools = document.createElement("div");
+          tools.className = "book-tools";
+
+          const allBtn = document.createElement("button");
+          allBtn.className = "tool-pill" + (!onlySchedules ? " active" : "");
+          allBtn.textContent = "📖 মূল ধারা ও সব";
+          allBtn.onclick = () => {
+            onlySchedules = false;
+            visibleLimit = 40;
+            render();
+          };
+
+          const schBtn = document.createElement("button");
+          schBtn.className = "tool-pill" + (onlySchedules ? " active" : "");
+          schBtn.textContent = "📋 শুধু সিডিউল / তফসিল";
+          schBtn.onclick = () => {
+            onlySchedules = true;
+            visibleLimit = 40;
+            render();
+          };
+
+          tools.appendChild(allBtn);
+          tools.appendChild(schBtn);
+          appContainer.appendChild(tools);
+        }
+
+        const filtered = book.sections.filter(s => {
+          const isSched = (s.chapter || "").includes("তফসিল") || (s.sec || "").includes("Schedule");
+          if (onlySchedules && !isSched) return false;
+          if (!q) return true;
+          return (
+            s.sec.toLowerCase().includes(q) ||
+            s.title.toLowerCase().includes(q) ||
+            s.text.toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          appContainer.innerHTML += `<div class="empty-state">কোনো ধারা পাওয়া যায়নি।</div>`;
+          return;
+        }
+
+        const slice = filtered.slice(0, visibleLimit);
+        slice.forEach(s => {
+          appContainer.appendChild(createSectionElement(book.id, book.title, s, false));
+        });
+
+        if (filtered.length > visibleLimit) {
+          const btn = document.createElement("button");
+          btn.className = "load-more-btn";
+          btn.textContent = `আরও দেখুন (${filtered.length - visibleLimit}টি বাকি)`;
+          btn.onclick = () => {
+            visibleLimit += 50;
+            render();
+          };
+          appContainer.appendChild(btn);
+        }
+        return;
+      }
+
+      backBtn.style.display = "none";
+      homeTabs.style.display = "flex";
+      headerTitle.textContent = "⚖️ বাংলাদেশ আইন কোষ";
+      searchInput.placeholder = "বই, ধারা বা শব্দ লিখুন (যেমন: 302, জেরা, মাদক)...";
+
+      appContainer.innerHTML = "";
+
+      if (currentTab === "bookmarks") {
+        catBar.style.display = "none";
+        const filteredBm = bookmarks.filter(b =>
+          !q ||
+          b.bookTitle.toLowerCase().includes(q) ||
+          b.sec.toLowerCase().includes(q) ||
+          b.title.toLowerCase().includes(q) ||
+          b.text.toLowerCase().includes(q)
+        );
+        if (filteredBm.length === 0) {
+          appContainer.innerHTML = `<div class="empty-state">এখনো কোনো ধারা বুকমার্ক করা হয়নি।</div>`;
+          return;
+        }
+        filteredBm.forEach(b => {
+          appContainer.appendChild(createSectionElement(b.bookId, b.bookTitle, b, true));
+        });
+        return;
+      }
+
+      catBar.style.display = "flex";
+      renderCategories();
+
+      const filteredBooks = booksIndex.filter(b => {
+        const matchCat = currentCategory === "সব" || b.category === currentCategory;
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) || b.year.includes(q);
+        return matchCat && matchQ;
+      });
+
+      filteredBooks.forEach(b => appContainer.appendChild(createBookCard(b)));
+
+      if (q.length >= 2) {
+        const deepBtn = document.createElement("button");
+        deepBtn.className = "deep-search-btn";
+        deepBtn.textContent = `🔍 সব বইয়ের সব ধারার মধ্যে "${q}" খুঁজুন`;
+        deepBtn.onclick = () => runDeepSearch(q);
+        appContainer.appendChild(deepBtn);
+      } else if (filteredBooks.length === 0) {
+        appContainer.innerHTML = `<div class="empty-state">কোনো বই পাওয়া যায়নি।</div>`;
+      }
+
+      const note = document.createElement("div");
+      note.className = "disclaimer";
+      note.textContent = "সরকারি তথ্যসূত্র: bdlaws.minlaw.gov.bd। জেরা অংশটি সাক্ষ্য আইনের আলোকে ব্যবহারিক সহায়িকা হিসেবে সংযুক্ত।";
+      appContainer.appendChild(note);
+    }
+
+    function handleHash() {
+      const h = window.location.hash;
+      currentBookId = h.startsWith("#book-") ? h.replace("#book-", "") : null;
+      onlySchedules = false;
+      visibleLimit = 40;
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", handleHash);
+    backBtn.onclick = () => {
+      searchInput.value = "";
+      history.back();
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        render();
+      };
+    });
+
+    searchInput.addEventListener("input", render);
+
+    document.getElementById("fontPlus").onclick = () => {
+      if (fontSize < 26) {
+        fontSize += 2;
+        document.documentElement.style.setProperty("--font-size", fontSize + "px");
+        localStorage.setItem("law_font_size", fontSize);
+      }
+    };
+
+    document.getElementById("fontMinus").onclick = () => {
+      if (fontSize > 12) {
+        fontSize -= 2;
+        document.documentElement.style.setProperty("--font-size", fontSize + "px");
+        localStorage.setItem("law_font_size", fontSize);
+      }
+    };
+
+    document.getElementById("themeBtn").onclick = function () {
+      const isDark = document.body.classList.toggle("dark");
+      localStorage.setItem("law_dark_mode", isDark ? "1" : "0");
+      this.textContent = isDark ? "☀️" : "🌙";
+    };
+
+    async function init() {
+      try {
+        const res = await fetch("data/index.json");
+        booksIndex = await res.json();
+      } catch (e) {
+        booksIndex = [];
+      }
+      handleHash();
+    }
+
+    init();
+  </script>
+</body>
+</html>
